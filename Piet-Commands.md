@@ -1,0 +1,3 @@
+Die Schnittstelle zwischen Piet und Design enthält die Piet Commands. Die Commands werden als LinkedList übergeben und enthalten die einzelnen Blöcke.
+Die Blöcke bestehen wiederum aus ihrer Nummer und einer Liste an Commands.
+Die Commands bestehen aus einem String (ihrem Namen) und zwei Werten. Die zwei Werte sind meistens -1 außer bei zwei Commands. Bei dem Command "push" wird der erste Wert mit der Zahl belegt, die gepusht werden soll. Bei dem Command "pointer" wird der erste Wert mit dem nächsten Block bei Wahr belegt. Der zweite Wert wird mit dem nächsten Block bei Falsch belegt.
