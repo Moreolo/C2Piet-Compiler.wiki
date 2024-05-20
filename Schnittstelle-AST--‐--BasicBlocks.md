@@ -1,3 +1,9 @@
+# The Datatype
+A C-like programm will be tokenized and then put into an individually built java-class tree.
+For that we have our own NodeType with the following attributes.
+Depending on the type of Node we need to display, different attributes will be filled with the corresponding data.
+Down below you will find a list, where the already implemented NodeTypes store their data.
+
 # Node Types AST
 ## Possible Fields:
 * **type (NodeTypeEnum)** -> _always contains the type of the node_
