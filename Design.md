@@ -11,6 +11,7 @@ Die Grundreihe bleibt immer gleich und wiederholt sich, bis auf die Größe des 
 - Sub: Die beiden Werte auf dem Stack werden voneinander abgezogen. Wenn das Resultat 0 ist, dann stimmen die Nummern überein.
 - Not: Wenn der Wert nicht 0 ist, wird er 0. 0 wird zu 1. Das bezweckt, dass der nächste Command richtig ausgeführt wird.
 - Pointer: Der Pointer dreht sich um den Wert, der auf dem Stack liegt. Das heißt, dass wenn die Nummern übereinstimmen, wird der Pointer gedreht.
+
 Wird in den Block gesprungen, dann wird noch einmal Pop ausgeführt um die Blocknummer, die noch auf dem Stack liegt, zu entfernen.
 
 # Bildgröße ausrechnen
