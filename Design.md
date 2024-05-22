@@ -20,6 +20,7 @@ Das Bild muss erstellt werden, bevor man darin die Pixel setzen kann. Dafür wir
 ## Breite
 Die Breite lässt sich aus der Anzahl der Blöcke ermitteln. Die Formel dafür ist:
 - Breite = 3 + Anzahl_Blöcke * 7
+
 Sollte kein Block in der übergebenen Liste sein, wird eine Grundbreite von 10 gesetzt.
 
 ## Höhe
