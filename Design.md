@@ -34,6 +34,7 @@ Die Basishöhe schließt die Pixel oben und unten ein. Das sind insgesamt 7 Pixe
 ### Zusätzliche Pixel oben
 Jeder Block hat eine Breite von 7. Zur Überprüfung, ob in den Block gesprungen wird, ist ein Farbblock mit der entsprechenden Größe oben angehängt. Die Blöcke haben eine Breite von 6 Pixeln. Einer ist standardmäßig immer in der Reihe. Das bedeutet, dass wenn die Blocknummer größer als 13 ist, weitere Reihen oben ans Bild angehängt werden müssen. Jede 6 Pixel muss eine Reihe nach oben angehängt werden. Die Formel dafür:
 - Zusätzliche_Pixel_oben = Max(0, (Höchste_Block_Nummer - 2) / 6 - 1)
+
 Die zusätzlichen Pixel werden auch noch in einer Klassenvariablen gespeichert. Die Zahl wird später beim Setzen der Pixel zum y-Wert addiert.
 
 ### Höhe des höchsten Blocks
