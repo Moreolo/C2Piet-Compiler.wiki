@@ -1,3 +1,13 @@
 Die Schnittstelle zwischen Piet und Design enthält die Piet Commands. Die Commands werden als LinkedList übergeben und enthalten die einzelnen Blöcke.
 Die Blöcke bestehen wiederum aus ihrer Nummer und einer Liste an Commands.
-Die Commands bestehen aus einem Enum (ihrem Command) und zwei Werten. Die zwei Werte sind meistens -1 außer bei zwei Commands. Bei dem Command "push" wird der erste Wert mit der Zahl belegt, die gepusht werden soll. Bei dem Command "pointer" wird der erste Wert mit dem nächsten Block bei Wahr belegt. Der zweite Wert wird mit dem nächsten Block bei Falsch belegt.
+Die Commands bestehen aus einem Enum (ihrem Command) und zwei Werten. Die zwei Werte sind meistens -1 außer bei drei Commands. Bei dem Command "push" wird der erste Wert mit der Zahl belegt, die gepusht werden soll. Bei dem Command "pointer" wird der erste Wert mit dem nächsten Block bei Wahr belegt. Der zweite Wert wird mit dem nächsten Block bei Falsch belegt. Bei dem Command "roll" wird die erste Zahl mit der Anzahl an Elementen belegt, welche vom Stack "gerollt" werden. Die Zweite Zahl ist die Anzahl der Drehungen.
+
+### Conditions
+
+Dadurch, dass es nur einen atomaren Vergleichsoperator "greater" gibt, müssen die anderen Vergleiche simuliert werden:
+(Wahr oder Falsch werden durch 1 bzw. 0 dargestellt)
+
+"<" : Werte auf dem Stack tauschen und dann den greater-Command ausführen
+">=" : gleiche Operationen, wie bei "<" und dann Wert mit dem "not" Command umkehren
+"<=" : greater-Command und Wert dann mit "not" umkehren
+"==" : Vergleichswerte von "<" und ">" addieren und "not" ausführen -> falls Wert auf Stack 1 ist, sind die beiden Vergleichswerte gleich
