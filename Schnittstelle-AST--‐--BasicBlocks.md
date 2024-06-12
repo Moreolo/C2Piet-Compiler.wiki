@@ -5,7 +5,7 @@ Depending on the type of Node we need to display, different attributes will be f
 Down below you will find a list, where the already implemented NodeTypes store their data.
 
 # Node Types AST
-## Possible Fields:
+## Possible Fields
 * **type (NodeTypeEnum)** -> _always contains the type of the node_
 * **body (List<Nodes>)** -> _for nodes that contain blocks of code_
 * **value (String)** -> _names of variables and function calls_
@@ -16,6 +16,9 @@ Down below you will find a list, where the already implemented NodeTypes store t
 * **alternative (List<Nodes>)** -> _for if's the else (for functions paramater infos)_
 
 ## NodeType filled fields 
+### ProjectNode
+* body -> a list of all the nodes from the file (last node will be Terminator)
+
 ### IfStatement
 * condition -> binExp for entry
 * body -> statements inside {...}
@@ -54,7 +57,7 @@ Down below you will find a list, where the already implemented NodeTypes store t
 ### Return
 * condition -> for cases like "return add(3,4)-3;"
 
-### More:
+### More
 * imports will simply paste the code from the imported file at the beginning (only works with local files in our format)
 * define will be handled as normal variables
 * += and ++ will be transformed into binary expressions
