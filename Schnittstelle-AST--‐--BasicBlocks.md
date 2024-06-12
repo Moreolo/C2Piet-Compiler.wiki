@@ -16,7 +16,7 @@ Down below you will find a list, where the already implemented NodeTypes store t
 * **alternative (List<Nodes>)** -> _for if's the else (for functions paramater infos)_
 
 ## NodeType filled fields 
-### ProjectNode
+### ProgramNode
 * body -> a list of all the nodes from the file (last node will be Terminator)
 
 ### IfStatement
