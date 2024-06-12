@@ -53,3 +53,8 @@ Down below you will find a list, where the already implemented NodeTypes store t
 
 ### Return
 * condition -> for cases like "return add(3,4)-3;"
+
+### More:
+* imports will simply paste the code from the imported file at the beginning (only works with local files in our format)
+* define will be handled as normal variables
+* += and ++ will be transformed into binary expressions
