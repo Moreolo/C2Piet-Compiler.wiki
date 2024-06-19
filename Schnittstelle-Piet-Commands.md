@@ -32,6 +32,10 @@ Ist aufgeteilt in Funktionsdefinition und Funktionsaufruf
 In dem Block Funktionsdefinition wird die Logik der Funktion behandelt.
 Der Block Funktionsaufruf schickt dem Block Funktionsdefinition zum einen die Position, zu der wieder zurückgesprungen werden muss, also der Block nach dem Funktionsaufruf. Zum anderen gibt er auch die Parameter mit, welche dann auf den Stack gelegt werden. Der Funktionsaufruf wird aus anderen Blöcken extrahiert, damit Expressions leichter zu verarbeiten sind und die Parameter direkt auf den Stack gelegt werden können, ohne darauf achten zu müssen, ob über den globalen Variablen schon etwas auf dem Stack liegt.
 
+## Return
+
+Beim Funktionsaufruf wird der Return-Punkt in eine Liste geschrieben. Sobald auf ein "returned" wird, wird der oberste Wert aus der Liste genommen und als nächstes ausgeführt. So wird sichergestellt, dass auch bei geschachtelten Funktionsaufrufen immer zum richtigen Punkt gesprungen wird.
+
 ### übergebene Commands
 
 Die Commands bestehen aus einem Enum (ihrem Command) und zwei Werten. Die zwei Werte sind meistens -1 außer bei drei Commands.
