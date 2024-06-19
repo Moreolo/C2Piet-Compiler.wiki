@@ -28,6 +28,9 @@ Es wird ein Zähler mitgeführt, welcher die momentane Größe des Stacks reprä
 ### Funktionen
 
 Funktionen sind Call-By-Value implementiert
+Ist aufgeteilt in Funktionsdefinition und Funktionsaufruf
+In dem Block Funktionsdefinition wird die Logik der Funktion behandelt.
+Der Block Funktionsaufruf schickt dem Block Funktionsdefinition zum einen die Position, zu der wieder zurückgesprungen werden muss, also der Block nach dem Funktionsaufruf. Zum anderen gibt er auch die Parameter mit, welche dann auf den Stack gelegt werden. Der Funktionsaufruf wird aus anderen Blöcken extrahiert, damit Expressions leichter zu verarbeiten sind und die Parameter direkt auf den Stack gelegt werden können, ohne darauf achten zu müssen, ob über den globalen Variablen schon etwas auf dem Stack liegt.
 
 ### übergebene Commands
 
