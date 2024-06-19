@@ -8,8 +8,11 @@ Dadurch, dass es nur einen atomaren Vergleichsoperator "greater" gibt, müssen d
 (Wahr oder Falsch werden durch 1 bzw. 0 dargestellt)
 
 "<" : Werte auf dem Stack tauschen und dann den greater-Command ausführen
+
 ">=" : gleiche Operationen, wie bei "<" und dann Wert mit dem "not" Command umkehren
+
 "<=" : greater-Command und Wert dann mit "not" umkehren
+
 "==" : Vergleichswerte von "<" und ">" addieren und "not" ausführen -> falls Wert auf Stack 1 ist, sind die beiden Vergleichswerte gleich
 
 ### Stackbelegung
