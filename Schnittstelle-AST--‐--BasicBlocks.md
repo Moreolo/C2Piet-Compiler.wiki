@@ -61,3 +61,4 @@ Down below you will find a list, where the already implemented NodeTypes store t
 * imports will simply paste the code from the imported file at the beginning (only works with local files in our format)
 * define will be handled as normal variables
 * += and ++ will be transformed into binary expressions
+* !(not-operator) will be a binary Expression with "!" as operator and the value/condition in right
