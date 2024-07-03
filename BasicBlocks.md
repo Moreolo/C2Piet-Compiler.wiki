@@ -1,9 +1,30 @@
 # Grundkonzept
-TODO
+**Was macht der BasicBlock Programmteil?**\
+Dieses Modul bekommt den AST-Baum und wandelt diesen in einen Kontrollflussgraphen um, 
+der als Knoten BasicBlocks besitzt.
+
+BasicBlocks sind Code-Teile, die komplett linear ausgeführt werden (Zeile für Zeile).
+Innerhalb der Blöcke gibt es keine Sprünge.
+An den Anfang der Blöcke können mehrere Sprünge führen und vom Ende eines Blockes können mehrere
+Sprünge wegführen.
+
+Dieser Kontrollflussgraph wird an das nächste Team als Liste weitergegeben.
+Die Elemente in der Liste sind BasicBlock Objekte (Java) und haben mindestens eine "next"-Variable,
+die den (Listen-)Index des folgenden BasicBlocks angibt.
+Innerhalb der BasicBlock-Elemente liegt der linear auszuführende Code (in der Form: Teilstück des AST-Baums).
+
+Funktionsdefinitionen liegen auch als Blockabfolge in dieser Liste.
+Zusätzlich zur Liste wird (dem nächsten Team) eine HashMap mitgegeben, die die Namen der Funktionen (als Key) in Verbindung mit der 
+Position (in der BlockListe) des ersten Blockes der Funktionsdefinition (als Value) speichert.
+
+Trifft man auf einen BasicBlock vom Typ FunCallBlock, so kann man anhand des Namens in der HashMap nachschauen, wo man für die Definition der Funktion
+hinspringen muss.
 
 # Block-Typen 
-_(werden in Datenstruktur weitergegeben, alle Klassen für folgendes Team interessant !)_\
+_(werden in Datenstruktur weitergegeben, alle Block-Klassen für folgendes Team interessant !)_\
 Für die sinnvolle Verteilung des Kontrollflusses werden verschiedene Arten von BasicBlöcken benötigt.
+Diese erben jedoch alle vom grundlegenden BasicBlock (BBlock):
+Werden die geerbten Variablen andersartig oder besonders verwendet (verglichen mit dem BBlock), dann werden die Variablen noch einmal aufgeführt.
 
 > Das Schema für die Variablendarstellung ist wiefolgt:
 > - **variablenName (variablenTyp) [Geerbt von]:** Beschreibung
@@ -87,8 +108,9 @@ Beispiel:
 
 `temp1 = add(3,1);`
 `temp2 = subtract(5, temp1);`
-`x = temp2;`
+`x = temp2;` 
 
+Es wird (bisher) in "Declaration", "Binary Expression" und in den Argumenten von "Function Call" gesucht und vorgezogen.
 ## FunctionTempReturn
 FunctionTempReturn erbt von Node und stellt eine spezielle Variable da:
 Die Variable, in die das Ergebnis einer Funktion gelegt wird (wenn eine Funktion vorgezogen wird.
