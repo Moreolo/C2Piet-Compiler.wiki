@@ -74,18 +74,35 @@ AddBlock wird in die BlockLists-Struktur eingefügt, sodass der addBlock vor dem
 
 
 ## funCallInfo
-Datenklasse, die einige Informationen beinhaltet, die gebraucht werden, um einen FunctionCall-BBlock zu erstellen
+Datenklasse, die einige Informationen beinhaltet, die gebraucht werden, um einen FunctionCall-BBlock zu erstellen.
+Wird intern genutzt, um die Informationen von in Verschachtelungen gefundenen Funktionen  zu bündeln, damit diese dann als
+eigene Function Calls "vorgezogen" werden können.
 
 TODO
 
 ## FunctionTempReturn
+FunctionTempReturn erbt von Node und stellt eine spezielle Variable da:
+Die Variable, in die das Ergebnis einer Funktion gelegt wird.
 
+Der einzige Grund, weshalb diese Variable 
+speziell ist bzw. eine neue Node rechtfertigt: hier wird zu Compilezeit eine neue Variable definiert-> damit nicht
+durch Zufall eine Variable definiert wird, die vorher schon vom Benutzer definiert wurde (->error: Variable mit gleichem Namen),
+werden diese Variablen speziell markiert.
 TODO
 
 ## SearchFunCall
+Die Klasse SearchFunCall bietet (Such-)Funktionalitäten, um alle Funktionen in bestimmten Verschachtelungen zu finden.
+Gefundene Funktionen werden in der Verschachtelung durch einen FunctionTempReturn ersetzt.
+Dies wird in der BBMain Klasse genutzt, um diese Funktionen vor der Verschachtelung einzufügen ("vorzuziehen").
+Das Ergebnis jeder Funktion wird dem FunctionTempReturn Objekt zugeordnet, welches schon in der Verschachtelung steckt.
+Dies verbessert die Lesbarkeit des Codes (der dann in BasicBlock Struktur daliegt) und vereinfacht die Bearbeitung durch das nächste Team.
 
-TODO
+Beispiel:
+`x = subtract(5, add(3,1));` wird zu:
 
+`temp1 = add(3,1);`
+`temp2 = subtract(5, temp1);`
+`x = temp2;`
 
 
 
