@@ -1,7 +1,8 @@
 # Grundkonzept
 TODO
 
-# Block-Typen (werden weitergegeben, für folgendes Team interessant)
+# Block-Typen 
+(werden weitergegeben, für folgendes Team interessant)
 Für die sinnvolle Verteilung des Kontrollflusses werden verschiedene Arten von BasicBlöcken benötigt.
 
 > Das Schema für die Variablendarstellung ist wiefolgt:
