@@ -4,8 +4,8 @@ TODO
 # Block-Typen
 Für die sinnvolle Verteilung des Kontrollflusses werden verschiedene Arten von BasicBlöcken benötigt.
 
-Das Schema für die Variablendarstellung ist wiefolgt:
-- **variablenName (variablenTyp) [Geerbt von]:** Beschreibung
+> Das Schema für die Variablendarstellung ist wiefolgt:
+> - **variablenName (variablenTyp) [Geerbt von]:** Beschreibung
 
 ## BBlock (Basic Block)
 Standard BasicBlock; sämtliche weiteren Blöcke erben direkt von BBlock
