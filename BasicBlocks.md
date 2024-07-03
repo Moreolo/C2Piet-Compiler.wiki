@@ -45,7 +45,7 @@ Interne Übergabe-Klasse; beinhaltet die BBlock-Liste und eine FunctionIndex-Has
 
 
 ### parse (Node rootNode): BlockLists
-Aufgerufene parse-Funktion; erhält Programm-Node vom AST als Parameter und gibt eine Liste aus BasicBlöcken zurück.<br>
+Aufgerufene parse-Funktion; erhält Programm-Node vom AST als Parameter und gibt BlockLists-Objekt mit einer BBlock- und Funktionsindex-Liste zurück.<br>
 Algorithmus iteriert linear durch den body der Programm-Node und untersucht jedes Element, ob es sich dabei um eine Variablendeklaration oder um eine Funktionsdefinition handelt.<br>
 Bei einer Variablendeklaration wird jene Deklaration direkt in den zuvor erstellten Start-Block eingefügt, bei einer Funktionsdefinition wird ein neuer BBlock erzeugt und der Inhalt der Funktion in dessen body eingefügt. Anschließend wird die Funktion walktree() mit dem neu erstellten Funktionsblock aufgerufen. Wenn es sich bei der behandelten Funktion um die main-Funktion handelt, wird zusätzlich die next-Referenz des Start-Blocks auf den Index des main-Blocks gesetzt
 
