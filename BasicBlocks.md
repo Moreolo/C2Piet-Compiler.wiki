@@ -2,7 +2,7 @@
 TODO
 
 # Block-Typen 
-(werden weitergegeben, für folgendes Team interessant !)\
+_(werden in Datenstruktur weitergegeben, alle Klassen für folgendes Team interessant !)_\
 Für die sinnvolle Verteilung des Kontrollflusses werden verschiedene Arten von BasicBlöcken benötigt.
 
 > Das Schema für die Variablendarstellung ist wiefolgt:
@@ -35,6 +35,8 @@ Funktionsdefinition; beinhaltet eine Parameter-Liste aus Funktions-Perspektive; 
 Terminator-Block; ist nur zur Vollständigkeit definiert, besizt keinen Inhalt.
 
 # Weitere Klassendefinitionen
+_(hauptsächlich nur intern genutzt - Ausnahme: BlockLists Klasse (definiert in der BBMain Klasse)._\
+_BlockList ist der Container, der an das folgende Team übergeben wird und die Datenstruktur enthält -> für folgendes Team interessant !)_
 
 ## BBMain
 Zentrale Parser-Klasse; der gesamte Programmablauf verläuft hier
