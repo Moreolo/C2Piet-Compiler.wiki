@@ -72,24 +72,6 @@ Ein bzw. Zwei neue Blöcke werden erzeugt als true- bzw. Else-Blöcke, deren Bod
 ### addBefore (BBlock addBlock, BBlock oldBlock): void
 AddBlock wird in die BlockLists-Struktur eingefügt, sodass der addBlock vor dem oldBlock eingepflegt wird.
 
-
-## funCallInfo
-Datenklasse, die einige Informationen beinhaltet, die gebraucht werden, um einen FunctionCall-BBlock zu erstellen.
-Wird intern genutzt, um die Informationen von in Verschachtelungen gefundenen Funktionen  zu bündeln, damit diese dann als
-eigene Function Calls "vorgezogen" werden können.
-
-TODO
-
-## FunctionTempReturn
-FunctionTempReturn erbt von Node und stellt eine spezielle Variable da:
-Die Variable, in die das Ergebnis einer Funktion gelegt wird.
-
-Der einzige Grund, weshalb diese Variable 
-speziell ist bzw. eine neue Node rechtfertigt: hier wird zu Compilezeit eine neue Variable definiert-> damit nicht
-durch Zufall eine Variable definiert wird, die vorher schon vom Benutzer definiert wurde (->error: Variable mit gleichem Namen),
-werden diese Variablen speziell markiert.
-TODO
-
 ## SearchFunCall
 Die Klasse SearchFunCall bietet (Such-)Funktionalitäten, um alle Funktionen in bestimmten Verschachtelungen zu finden.
 Gefundene Funktionen werden in der Verschachtelung durch einen FunctionTempReturn ersetzt.
@@ -103,6 +85,27 @@ Beispiel:
 `temp1 = add(3,1);`
 `temp2 = subtract(5, temp1);`
 `x = temp2;`
+
+## FunctionTempReturn
+FunctionTempReturn erbt von Node und stellt eine spezielle Variable da:
+Die Variable, in die das Ergebnis einer Funktion gelegt wird (wenn eine Funktion vorgezogen wird.
+
+Der einzige Grund, weshalb diese Variable 
+speziell ist bzw. eine neue Node rechtfertigt: hier wird zu Compilezeit eine neue Variable definiert-> damit nicht
+durch Zufall eine Variable definiert wird, die vorher schon vom Benutzer definiert wurde (->error: Variable mit gleichem Namen),
+werden diese Variablen speziell markiert.
+
+## funCallInfo
+Datenklasse, die einige Informationen beinhaltet, die gebraucht werden, um einen FunctionCall-BBlock zu erstellen.
+Wird intern genutzt, um die Informationen von in Verschachtelungen gefundenen Funktionen  zu bündeln, damit diese dann als
+eigene Function Calls "vorgezogen" werden können.
+
+
+
+
+
+
+
 
 
 
