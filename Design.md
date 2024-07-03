@@ -87,6 +87,7 @@ Push Blöcke lassen sich kompakter gestalten. Dafür wird die Zahl in ihre Ziffe
 - Multiply
 - Push 4
 - Add
+
 Mit dieser Abfolge erhält man 234 auf dem Stack. Damit spart man sich viele Pixel, vorallem bei großen Zahlen. Dieses Konzept wird in dem Chooser und dem Block verwendet.
 
 ### Chooser
